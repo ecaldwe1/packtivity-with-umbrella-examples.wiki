@@ -3,7 +3,7 @@ The most recent version of packtivity-with-umbrella-examples, we wanted to be ab
 
 ### Running Packtivity with JSON Umbrella specification file
 
-So now to run Packtivity with Umbrella you can either use an Umbrella JSON spec file as shown in the Packtivity spec below. Notice that we are using the `spec_url` parameter here. 
+So now to run Packtivity with Umbrella you can use an Umbrella JSON spec file as shown in the Packtivity spec below. Notice that we are using the `spec_url` parameter here. The `spec_url` parameter can contain a URL to the file or the path to the specification file if it is stored on your system locally.
  
 Packtivity specification file (.yml):  
 
@@ -19,28 +19,11 @@ Packtivity specification file (.yml):
       image: 'centos6' 
       spec_url: 'https://raw.githubusercontent.com/ecaldwe1/packtivity-with-umbrella-examples/master/fast.umbrella'
 
-### Running Packtivity with reference to YAML Umbrella specification file
+### Running Packtivity with reference to JSON Umbrella specification file
  
 You can also use a reference to include the entire Umbrella specification inside the Packtivity spec.   
-Note that this **_requires converting the Umbrella JSON file into a YAML file_** before editing the Packtivity spec file to include the reference. Also notice that we are using the `spec` parameter here.
- 
-#### Converting a JSON file to a YAML file
-
-A python package, [file-type-converters](https://pypi.python.org/pypi/file-type-converters/0.0.4), has been published to make the JSON to YAML conversion easier.
-
-You can install this package with `pip`.
-    
-    pip install file-type-converters
-
-Once installed, from the command line, run the following to convert a JSON file into a YAML file.
-    
-    json2yaml.py <input_json_file> <output_yaml_file>
-
-* The `input_json_file` is required
-* The `output_yaml_file` is optional, to allow you to choose the name of your YAML file. If not specified, the YAML file will have the same name as the JSON input. The file will be created in the same location as the input file.
-
-For more details on the file-type-converters package, see the [file-type-converters GitHub page](https://github.com/ecaldwe1/file-type-converters)
- 
+Note that this **_requires removing all tabs from the Umbrella specification_** before editing the Packtivity spec file to include the reference. Also notice that we are using the `spec` parameter here.
+  
 Packtivity specification file (.yml):
 
     process: 
@@ -53,6 +36,11 @@ Packtivity specification file (.yml):
     environment:
       environment_type: 'umbrella'
       image: 'centos6' 
-      spec: {$ref: ‘fast.umbrella.yaml’}
+      spec: {$ref: ‘no-tabs-umbrella.json’}
 
-Note that Packtivity has been updated to convert the referenced YAML Umbrella specification back to JSON before running the Umbrella command. 
+If you do not remove the tabs from the Umbrella specification before trying to run a Packtivity with a `$ref` to the Umbrella specification, you will get the following error:
+
+    ScannerError: while scanning for the next token
+    found character '\t' that cannot start any token
+
+and ultimately a JSONRefError.
